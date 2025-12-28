@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dearest</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1a0b12, black);
+    color: #ffd9e5;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.center {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 26px;
+    opacity: 0;
+    animation: reveal 2s forwards;
+}
+
+p {
+    font-size: 16px;
+    margin-top: 14px;
+    max-width: 320px;
+    opacity: 0;
+    animation: reveal 2s forwards;
+    animation-delay: 2s;
+}
+
+.hidden {
+    opacity: 0;
+    animation: reveal 2s forwards;
+    animation-delay: 6s;
+    font-size: 14px;
+    margin-top: 20px;
+    color: #ffb6cc;
+}
+
+@keyframes reveal {
+    to { opacity: 1; }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: pink;
+    font-size: 14px;
+    animation: float 8s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 0.6; }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+    <h1>Happy Birthday, Dearest 🌸</h1>
+
+    <p>
+        Some people feel like home.<br>
+        Some moments feel like forever.<br>
+        Today is one of those moments.
+    </p>
+
+    <div class="hidden">
+        This page appeared late…<br>
+        because feelings do too.
+    </div>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
