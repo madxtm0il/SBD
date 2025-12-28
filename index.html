@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Love</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: black;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .container {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        animation: fadeIn 2s ease;
+    }
+
+    .heart {
+        width: 40px;
+        height: 40px;
+        background: #f7b6c8;
+        position: relative;
+        transform: rotate(-45deg);
+        animation: pulse 2s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        width: 40px;
+        height: 40px;
+        background: #f7b6c8;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .heart::before {
+        top: -20px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: 20px;
+        top: 0;
+    }
+
+    .text {
+        color: #f7b6c8;
+        margin-left: 15px;
+        font-size: 18px;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+
+    .line {
+        height: 2px;
+        width: 200px;
+        background: #f7b6c8;
+        margin-left: 15px;
+        opacity: 0.8;
+    }
+
+    @keyframes pulse {
+        0% { transform: rotate(-45deg) scale(1); }
+        50% { transform: rotate(-45deg) scale(1.1); }
+        100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(1.1);
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" onclick="goNext()">
+    <div class="heart"></div>
+    <div class="text">
+        Click Me :)<br>
+        Birthday Girl!
+    </div>
+    <div class="line"></div>
+</div>
+
+<script>
+    function goNext() {
+        document.body.style.animation = "fadeOut 1s forwards";
+        setTimeout(() => {
+            // CHANGE THIS LINK LATER
+            window.location.href = "#";
+        }, 900);
+    }
+</script>
+
+</body>
+</html>
